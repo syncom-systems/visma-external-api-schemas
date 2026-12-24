@@ -1,0 +1,1046 @@
+# Schemas that Visma's published spec no longer carries but that our supplement
+# client (applications/accounting_visma/visma_client_lib/supplement) still needs.
+# Copied from the February 2026 published spec as patched by build_with_fix.py
+# at that time, and merged into the patched spec by scripts/build_with_fix.py
+# only where the published spec has no schema of that name.
+components:
+  schemas:
+    CustomerInvoiceBookkeepingHistoryApi:
+      type: object
+      properties:
+        InvoiceId:
+          type: string
+          description: Id of the invoice for the bookkeeping event.
+          format: uuid
+          readOnly: true
+        VoucherId:
+          type:
+          - string
+          - 'null'
+          description: Id of the voucher for the bookkeeping event.
+          format: uuid
+          readOnly: true
+        EventDate:
+          type: string
+          format: date
+          readOnly: true
+        CreatedUtc:
+          type: string
+          format: date-time
+          readOnly: true
+        InvoiceCurrencyCode:
+          type:
+          - string
+          - 'null'
+          description: Currency code for the bookkeeping event
+          readOnly: true
+        TotalAmountInvoiceCurrency:
+          type: number
+          description: Total amount of the bookkeeping event expressed in invoice currency.
+          format: double
+          readOnly: true
+        TotalAmountBaseCurrency:
+          type: number
+          description: Total amount of the bookkeeping event expressed in company base currency.
+          format: double
+          readOnly: true
+        RemainingAmountInvoiceCurrency:
+          type: number
+          description: Remaining amount of the bookkeeping event expressed in invoice currency.
+          format: double
+          readOnly: true
+        RemainingAmountBaseCurrency:
+          type: number
+          description: Remaining amount of the bookkeeping event expressed in company base currency.
+          format: double
+          readOnly: true
+        ChangeValueBaseCurrency:
+          type:
+          - number
+          - 'null'
+          description: Value change for the bookkeeping event expressed in company base currency.
+          format: double
+          readOnly: true
+        ChangeValueInvoiceCurrency:
+          type:
+          - number
+          - 'null'
+          description: Value change for the bookkeeping event expressed in invoice currency.
+          format: double
+          readOnly: true
+        RoundingAmount:
+          type:
+          - number
+          - 'null'
+          description: Used only for Rounding event types. Value in base currency.
+          format: double
+          readOnly: true
+        BankTransactionId:
+          type:
+          - string
+          - 'null'
+          description: The id from the system of the bank transaction if the event involves one
+          format: uuid
+          readOnly: true
+        BankTransactionEventAmount:
+          type:
+          - number
+          - 'null'
+          description: Amount of the bank transaction if the event involves one
+          format: double
+          readOnly: true
+        BankTransactionEventAmountCurrency:
+          type:
+          - string
+          - 'null'
+          description: Currency of the bank transaction event
+          readOnly: true
+        BankTransactionEventOriginalAmount:
+          type:
+          - number
+          - 'null'
+          description: Original amount of the bank transaction if the event involves one
+          format: double
+          readOnly: true
+        BankTransactionEventOriginalAmountCurrency:
+          type:
+          - string
+          - 'null'
+          description: Currency of the original amount of the bank transaction
+          readOnly: true
+        BankTransactionEventCharge:
+          type:
+          - number
+          - 'null'
+          description: Charge amount of the bank transaction if the event involves one
+          format: double
+          readOnly: true
+        BankTransactionEventChargeCurrency:
+          type:
+          - string
+          - 'null'
+          description: Currency of the charge amount of the bank transaction if the event involves one
+          readOnly: true
+        BankTransactionEventExchangeRate:
+          type:
+          - number
+          - 'null'
+          description: Exchange rate of the bank transaction if the event involves one
+          format: double
+          readOnly: true
+        BankTransactionOrigin:
+          type:
+          - integer
+          - 'null'
+          description: <strong>Possible values:</strong><br/>1 = Bank,<br/>2 = UserManual,<br/>3 = UserCopyPaste,<br/>4
+            = UserUniversalAccountStatement,<br/>5 = EAccApi,<br/>6 = VismaAdminEAccApi<br/><br/>Origin
+            of the bank transaction. Possible values are.
+          format: int32
+          readOnly: true
+        BookkeepingEventType:
+          enum:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          type: integer
+          description: Bookkeeping event type
+          format: int32
+        BankAccountId:
+          type:
+          - string
+          - 'null'
+          description: Use /v2/bankaccounts. Null for customer loss events.
+          format: uuid
+          readOnly: true
+        BankAmountBaseCurrency:
+          type:
+          - number
+          - 'null'
+          description: Represents the amount entered on voucher for bank account
+          format: double
+          readOnly: true
+        RoundingAmountInvoiceCurrency:
+          type: number
+          description: Roundings amount expressed in invoice currency
+          format: double
+          readOnly: true
+      additionalProperties: false
+    CustomerInvoiceDryRunApi:
+      required:
+      - CustomerId
+      - EuThirdParty
+      - RotReducedInvoicingType
+      - Rows
+      type: object
+      properties:
+        CustomerId:
+          type: string
+          format: uuid
+        Rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerInvoiceRowApi'
+        RotReducedInvoicingType:
+          $ref: '#/components/schemas/RotReducedInvoicingType'
+        InvoiceDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        RotReducedInvoicingPropertyName:
+          type:
+          - string
+          - 'null'
+          description: Used for providing a custom name. Is required when RotPropertyType or UsesGreenTechnology
+            is set
+        Persons:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/SalesDocumentRotRutReductionPersonApi'
+          description: 'Purpose: Required for ROT, RUT or Green Technology invoices only'
+        RotPropertyType:
+          type:
+          - integer
+          - 'null'
+          description: Value 1 is for apartment and 2 is for property.Leave blank or set to null if you
+            do not intend to use ROT or Green Technology
+          format: int32
+        WorkHouseOtherCosts:
+          type:
+          - number
+          - 'null'
+          format: double
+        EuThirdParty:
+          type: boolean
+          description: Default is false. True only if EU intermediary, VAT triangulation rules apply.
+            Only if EU company is invoicing to a company from a different EU country, may set to True
+            if desired.
+        UsesGreenTechnology:
+          type: boolean
+          description: <strong>Possible values:</strong><br/>True = This order uses green technology<br/>False
+            = Otherwise
+        IncludesVat:
+          type:
+          - boolean
+          - 'null'
+          description: True if company settings checkbox "ShowPricesExclVatPC" is checked and customer
+            type is "Private", otherwise false
+        RotReducedInvoicingOrgNumber:
+          maxLength: 11
+          minLength: 0
+          type:
+          - string
+          - 'null'
+      additionalProperties: false
+    CustomerInvoiceValuationHistoryApi:
+      type: object
+      properties:
+        BookkeepingMethod:
+          enum:
+          - 0
+          - 1
+          - 2
+          type: integer
+          description: The bookkeeping method used for this customer invoice.
+          format: int32
+          readOnly: true
+        CurrencyCode:
+          maxLength: 3
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: The currency code of the customer invoice.
+          readOnly: true
+        CustomerInvoiceId:
+          type: string
+          description: The unique identifier of the customer invoice.
+          format: uuid
+          readOnly: true
+        CustomerLossStatus:
+          enum:
+          - 0
+          - 1
+          - 2
+          type: integer
+          description: The current loss status of the customer invoice.
+          format: int32
+          readOnly: true
+        AnticipatedCustomerLossDate:
+          type:
+          - string
+          - 'null'
+          description: The anticipated date when customer loss is expected (if applicable).
+          format: date
+          readOnly: true
+        AnticipatedCustomerLossAmount:
+          type:
+          - number
+          - 'null'
+          description: The anticipated amount of customer loss (if applicable).
+          format: double
+          readOnly: true
+        CustomerName:
+          type:
+          - string
+          - 'null'
+          description: The name of the customer associated with this invoice.
+          readOnly: true
+        CustomerNumber:
+          type:
+          - string
+          - 'null'
+          description: The customer number associated with this invoice.
+          readOnly: true
+        RotReducedInvoicingType:
+          $ref: '#/components/schemas/RotReducedInvoicingType'
+        InvoiceDate:
+          type: string
+          description: The date when the invoice was issued.
+          format: date
+          readOnly: true
+        InvoiceDueDate:
+          type: string
+          description: The due date for payment of the invoice.
+          format: date
+          readOnly: true
+        InvoiceNumber:
+          type: integer
+          description: The invoice number.
+          format: int32
+          readOnly: true
+        IsCreditInvoice:
+          type: boolean
+          description: Indicates whether this is a credit invoice.
+          readOnly: true
+        RelatedVouchers:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/VoucherRelationApi'
+          description: List of vouchers related to this customer invoice.
+          readOnly: true
+        RemainingAmountBaseCurrency:
+          type: number
+          description: The remaining amount to be paid in base currency.
+          format: double
+          readOnly: true
+        RemainingAmountInvoiceCurrency:
+          type: number
+          description: The remaining amount to be paid in invoice currency.
+          format: double
+          readOnly: true
+        RoundingAmountInvoiceCurrency:
+          type: number
+          description: The rounding amount in invoice currency.
+          format: double
+          readOnly: true
+        TotalAmountBaseCurrency:
+          type: number
+          description: The total amount of the invoice in base currency.
+          format: double
+          readOnly: true
+        TotalAmountInvoiceCurrency:
+          type: number
+          description: The total amount of the invoice in invoice currency.
+          format: double
+          readOnly: true
+        ValuationHistory:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/CustomerInvoiceValuationRowsApi'
+          description: The history of valuation changes for this customer invoice.
+          readOnly: true
+        VatAmountBaseCurrency:
+          type: number
+          description: The VAT amount in base currency.
+          format: double
+          readOnly: true
+        VatAmountInvoiceCurrency:
+          type: number
+          description: The VAT amount in invoice currency.
+          format: double
+          readOnly: true
+        LatePaymentFeeInvoiceCurrency:
+          type: number
+          description: The late payment fee amount in invoice currency.
+          format: double
+          readOnly: true
+        GroupAccountNumber:
+          type:
+          - integer
+          - 'null'
+          description: New group account number defined on the customer, used instead of standard receivable
+            account 1510.
+          format: int64
+          readOnly: true
+      additionalProperties: false
+    CustomerInvoiceValuationRowsApi:
+      type: object
+      properties:
+        Type:
+          enum:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+          - 12
+          - 13
+          - 14
+          - 15
+          - 16
+          type: integer
+          description: The type of customer invoice valuation history entry.
+          format: int32
+          readOnly: true
+        CreatedUtc:
+          type: string
+          description: The UTC timestamp when this valuation history entry was created.
+          format: date-time
+          readOnly: true
+        Date:
+          type: string
+          description: Date of the valuation history entry.
+          format: date
+          readOnly: true
+        InvoiceCurrencyCode:
+          maxLength: 3
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: Currency code of the invoice associated with the valuation.
+          readOnly: true
+        RemainingAmountBaseCurrency:
+          type:
+          - number
+          - 'null'
+          description: Remaining amount in base currency after valuation.
+          format: double
+          readOnly: true
+        RemainingAmountInvoiceCurrency:
+          type: number
+          description: Remaining amount in invoice currency after valuation.
+          format: double
+          readOnly: true
+        ValueChangeBaseCurrency:
+          type: number
+          description: Value change in base currency due to valuation.
+          format: double
+          readOnly: true
+        ValueChangeInvoiceCurrency:
+          type: number
+          description: Value change in invoice currency due to valuation.
+          format: double
+          readOnly: true
+        VoucherId:
+          type:
+          - string
+          - 'null'
+          description: Identifier of the voucher associated with the valuation.
+          format: uuid
+          readOnly: true
+        VoucherNumberAndSeries:
+          type:
+          - string
+          - 'null'
+          description: Number and series of the voucher associated with the valuation.
+          readOnly: true
+      additionalProperties: false
+    DocumentStatisticsApi:
+      type: object
+      properties:
+        TotalAmountSum:
+          type:
+          - number
+          - 'null'
+          description: Sum of total amounts for all documents in the statistic
+          format: double
+          readOnly: true
+        RemainingAmountSum:
+          type:
+          - number
+          - 'null'
+          description: Sum of remaining amounts for all documents in the statistic
+          format: double
+          readOnly: true
+        TotalNumberOfDocuments:
+          type: integer
+          description: Number of documents in the statistic
+          format: int32
+          readOnly: true
+      additionalProperties: false
+    EmailSettingsApi:
+      type: object
+      properties:
+        Email:
+          type:
+          - string
+          - 'null'
+        CcRecipients:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+        Subject:
+          type:
+          - string
+          - 'null'
+        Message:
+          type:
+          - string
+          - 'null'
+          description: Default email body content.
+        SuppressEmailWindow:
+          type: boolean
+          description: Suppresses the email content customization window for the user
+      additionalProperties: false
+    PaginatedResponseOfCustomerInvoiceBookkeepingHistoryApi:
+      required:
+      - Data
+      - Meta
+      type: object
+      properties:
+        Meta:
+          $ref: '#/components/schemas/CommonPaginationMetadata'
+        Data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerInvoiceBookkeepingHistoryApi'
+      additionalProperties: false
+    PaginatedResponseOfCustomerInvoiceValuationHistoryApi:
+      required:
+      - Data
+      - Meta
+      type: object
+      properties:
+        Meta:
+          $ref: '#/components/schemas/CommonPaginationMetadata'
+        Data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerInvoiceValuationHistoryApi'
+      additionalProperties: false
+    PaginatedResponseOfSalesDocumentHistoryApi:
+      required:
+      - Data
+      - Meta
+      type: object
+      properties:
+        Meta:
+          $ref: '#/components/schemas/CommonPaginationMetadata'
+        Data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SalesDocumentHistoryApi'
+      additionalProperties: false
+    PaginatedResponseOfSupplierInvoiceValuationHistoryApi:
+      required:
+      - Data
+      - Meta
+      type: object
+      properties:
+        Meta:
+          $ref: '#/components/schemas/CommonPaginationMetadata'
+        Data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupplierInvoiceValuationHistoryApi'
+      additionalProperties: false
+    RotReducedInvoicingType:
+      type: integer
+      enum:
+      - 0
+      - 1
+      - 2
+      format: int32
+      title: RotReducedInvoicingType
+      description: 'Possible values: 0 = Normal, 1 = Rot, 2 = Rut'
+    SalesDocumentHistoryApi:
+      type: object
+      properties:
+        Date:
+          type:
+          - string
+          - 'null'
+          description: The date when this event occurred
+        Type:
+          type:
+          - string
+          - 'null'
+          description: The type of event
+        Text:
+          type:
+          - string
+          - 'null'
+          description: A text associated with the event
+        DetailedDescription:
+          type:
+          - string
+          - 'null'
+          description: A text that can be used to display detailed information for the event
+        Description:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+          description: Information that can be used to build interactive detailed information with links
+            to related documents.This includes ids of related documents, emails and statuses and more.The
+            content and structure of the information is dependent on the type of the event.
+      additionalProperties: false
+    SupplierInvoicePreviewRowsRequestApi:
+      required:
+      - Rows
+      - SupplierId
+      - TotalAmount
+      - VatAmount
+      type: object
+      properties:
+        TotalAmount:
+          type: number
+          description: Total amount of the invoice
+          format: double
+        VatAmount:
+          type: number
+          description: VAT amount of the invoice
+          format: double
+        AccountingTemplateId:
+          type:
+          - string
+          - 'null'
+          description: Accounting template ID to be used for the invoice
+          format: uuid
+        Rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupplierInvoiceRowApi'
+          description: Invoice rows to process
+        IsCreditInvoice:
+          type: boolean
+          description: Indicates if the invoice is a credit invoice
+        CurrencyCode:
+          type:
+          - string
+          - 'null'
+          description: Currency code of the invoice
+        CurrencyRate:
+          type: number
+          description: Currency rate of the invoice
+          format: double
+        SupplierId:
+          type: string
+          description: Supplier ID associated with the invoice
+          format: uuid
+      additionalProperties: false
+      description: Request model for previewing accounting rows with calculated amounts based on invoice
+        data
+    SupplierInvoicePreviewRowsResponseApi:
+      type: object
+      properties:
+        Rows:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/SupplierInvoiceRowApi'
+          description: Processed rows with calculated amounts and editability information
+      additionalProperties: false
+      description: Response model for the supplier invoice preview rows endpoint
+    SupplierInvoiceValuationHistoryApi:
+      required:
+      - SupplierInvoiceId
+      type: object
+      properties:
+        BookkeepingMethod:
+          enum:
+          - 0
+          - 1
+          - 2
+          type: integer
+          description: The bookkeeping method type of the action performed.
+          format: int32
+          readOnly: true
+        CurrencyCode:
+          maxLength: 3
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: The currency code of the supplier invoice.
+          readOnly: true
+        SupplierInvoiceId:
+          type: string
+          description: The unique identifier of the supplier invoice.
+          format: uuid
+          readOnly: true
+        SupplierName:
+          maxLength: 50
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: The name of the supplier associated with the invoice.
+          readOnly: true
+        SupplierNumber:
+          maxLength: 16
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: The supplier number associated with the invoice.
+          readOnly: true
+        InvoiceDate:
+          type: string
+          description: The date when the invoice was issued.
+          format: date
+          readOnly: true
+        InvoiceDueDate:
+          type: string
+          description: The due date for the invoice payment.
+          format: date
+          readOnly: true
+        InvoiceNumber:
+          maxLength: 50
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: The invoice number as issued by the supplier.
+          readOnly: true
+        IsCreditInvoice:
+          type: boolean
+          description: Indicates if the invoice is a credit invoice.
+          readOnly: true
+        RemainingAmountBaseCurrency:
+          type: number
+          description: The remaining amount in base currency that is yet to be paid.
+          format: double
+          readOnly: true
+        RemainingAmountInvoiceCurrency:
+          type: number
+          description: The remaining amount in the invoice currency that is yet to be paid.
+          format: double
+          readOnly: true
+        RoundingAmountInvoiceCurrency:
+          type: number
+          description: The rounding amount in the invoice currency, if applicable.
+          format: double
+          readOnly: true
+        TotalAmountBaseCurrency:
+          type: number
+          description: The total amount in base currency of the invoice.
+          format: double
+          readOnly: true
+        TotalAmountInvoiceCurrency:
+          type: number
+          description: The total amount in the invoice currency of the invoice.
+          format: double
+          readOnly: true
+        ValuationHistory:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/SupplierInvoiceValuationRowsApi'
+          description: The list of valuation changes done for the supplier invoice.
+        RelatedVouchers:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/VoucherRelationApi'
+          description: The list of related vouchers associated with the supplier invoice.
+        VatAmountBaseCurrency:
+          type: number
+          description: The VAT amount in base currency for the invoice.
+          format: double
+          readOnly: true
+        VatAmountInvoiceCurrency:
+          type: number
+          description: The VAT amount in the invoice currency for the invoice.
+          format: double
+          readOnly: true
+        CreatedUtc:
+          type:
+          - string
+          - 'null'
+          description: The date and time when the record was created in UTC.
+          format: date-time
+          readOnly: true
+        ModifiedUtc:
+          type:
+          - string
+          - 'null'
+          description: The date and time when the record was last modified in UTC.
+          format: date-time
+          readOnly: true
+        GroupAccountNumber:
+          type:
+          - integer
+          - 'null'
+          description: New group account that is defined on the supplier and used instead of the standard
+            payable account 2440.
+          format: int64
+          readOnly: true
+      additionalProperties: false
+    SupplierInvoiceValuationRowsApi:
+      type: object
+      properties:
+        Type:
+          enum:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          type: integer
+          description: The type of the supplier invoice valuation row.
+          format: int32
+          readOnly: true
+        CreatedUtc:
+          type: string
+          description: The date and time when the valuation row was created.
+          format: date-time
+          readOnly: true
+        Date:
+          type: string
+          description: Date of the valuation history entry.
+          format: date
+          readOnly: true
+        InvoiceCurrencyCode:
+          maxLength: 3
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: Currency code of the invoice associated with the valuation.
+          readOnly: true
+        RemainingAmountBaseCurrency:
+          type:
+          - number
+          - 'null'
+          description: Remaining amount in base currency after valuation.
+          format: double
+          readOnly: true
+        RemainingAmountInvoiceCurrency:
+          type: number
+          description: Remaining amount in invoice currency after valuation.
+          format: double
+          readOnly: true
+        ValueChangeBaseCurrency:
+          type: number
+          description: Value change in base currency due to valuation.
+          format: double
+          readOnly: true
+        ValueChangeInvoiceCurrency:
+          type: number
+          description: Value change in invoice currency due to valuation.
+          format: double
+          readOnly: true
+        VoucherId:
+          type:
+          - string
+          - 'null'
+          description: Identifier of the voucher associated with the valuation.
+          format: uuid
+          readOnly: true
+        VoucherNumberAndSeries:
+          type:
+          - string
+          - 'null'
+          description: Number and series of the voucher associated with the valuation.
+          readOnly: true
+      additionalProperties: false
+    SupplierLedgerItemBatchApi:
+      required:
+      - DueDate
+      - InvoiceDate
+      - IsUsingTotalVatAmount
+      - RemainingAmountInvoiceCurrency
+      - SerialNumber
+      - SupplierInvoiceNumber
+      - SupplierNumber
+      - TotalAmountInvoiceCurrency
+      type: object
+      properties:
+        SerialNumber:
+          minLength: 1
+          type: string
+          description: Invoice number that serves as a unique identifier for the supplier ledger item
+        SupplierInvoiceNumber:
+          minLength: 1
+          type: string
+          description: Supplier invoice number
+        SupplierNumber:
+          minLength: 1
+          type: string
+          description: Supplier number
+        SupplierBankCountryCode:
+          type:
+          - string
+          - 'null'
+          description: Supplier bank country code (max 4 characters)
+        SupplierLedgerAccountNumber:
+          type: integer
+          description: Supplier ledger account number
+          format: int64
+        IsUsingTotalVatAmount:
+          type: boolean
+          description: Indicates if using total VAT amount
+        IsCreditInvoice:
+          type: boolean
+          description: Indicates if this is a credit invoice
+        InvoiceDate:
+          type: string
+          description: Invoice date
+          format: date
+        DueDate:
+          type: string
+          description: Due date
+          format: date
+        PaymentReferenceNumber:
+          type:
+          - string
+          - 'null'
+          description: Payment reference number (max 25 characters)
+        PaymentMessage:
+          type:
+          - string
+          - 'null'
+          description: Payment message (max 255 characters)
+        CurrencyCode:
+          type:
+          - string
+          - 'null'
+          description: Currency code (max 4 characters)
+        CurrencyRate:
+          type: number
+          description: Currency rate
+          format: double
+        CurrencyRateUnit:
+          type: number
+          description: Currency rate unit
+          format: double
+        TotalAmountInvoiceCurrency:
+          type: number
+          description: Total amount in invoice currency
+          format: double
+        RemainingAmountInvoiceCurrency:
+          type: number
+          description: Remaining amount in invoice currency
+          format: double
+        TotalVatAmount:
+          type: number
+          description: Total VAT amount
+          format: double
+        VatAmountHigh:
+          type: number
+          description: VAT amount high rate
+          format: double
+        VatAmountMiddle:
+          type: number
+          description: VAT amount middle rate
+          format: double
+        VatAmountLow:
+          type: number
+          description: VAT amount low rate
+          format: double
+      additionalProperties: false
+    SupplierLedgerItemsBatchApi:
+      required:
+      - SupplierLedgerItems
+      type: object
+      properties:
+        SupplierLedgerItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupplierLedgerItemBatchApi'
+          description: List of supplier ledger items to be created
+      additionalProperties: false
+    VoucherRelationApi:
+      type: object
+      properties:
+        Id:
+          type: string
+          description: The unique identifier of the voucher relation.
+          format: uuid
+          readOnly: true
+        NumberAndNumberSeries:
+          type:
+          - string
+          - 'null'
+          description: The number and series of the voucher.
+          readOnly: true
+        Type:
+          enum:
+          - 2
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+          - 12
+          - 13
+          - 14
+          - 15
+          - 16
+          - 17
+          - 18
+          - 19
+          - 20
+          - 21
+          - 22
+          - 23
+          - 24
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 31
+          - 32
+          - 33
+          - 34
+          type: integer
+          description: The type of the voucher, indicating its nature (e.g., invoice, credit note).
+          format: int32
+          readOnly: true
+        VoucherText:
+          maxLength: 1000
+          minLength: 0
+          type:
+          - string
+          - 'null'
+          description: The text description of the voucher.
+          readOnly: true
+        VoucherDate:
+          type: string
+          description: The date of the voucher.
+          format: date
+          readOnly: true
+      additionalProperties: false

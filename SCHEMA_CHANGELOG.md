@@ -4,7 +4,35 @@ All notable changes to the Visma eAccounting API schema will be documented in th
 
 ## Schema Versions
 
-### Current: v2.0 (2026-02-17) - PascalCase Migration
+### Current: v2.1 (2026-12-10) - Current published spec
+
+**Source:** https://eaccountingapi.vismaonline.com/openapi/v2.json (the file the
+Scalar page at /scalar/v2 loads), OpenAPI 3.1.1 as downloaded from the developer
+portal. Saved unchanged as `schemas/original/visma_external_api.yaml`.
+
+**Changes from v2.0:**
+- 164 paths and 186 schemas, down from 250 and 282. The endpoints Visma no
+  longer publishes are internal or mobile ones (Amili, Kivra, webhooks,
+  statistics, dry runs, batch calls, histories). Every endpoint the Accounting
+  service uses is still published.
+- `FiscalYearCreateApi` and `/customerinvoicedrafts/{id}/print` are new.
+  `OrderApi.OrderDate`, `QuoteApi.QuoteDate`, `QuoteApi.DueDate`,
+  `VoucherApi.VoucherDate` and `ProjectApi.StartDate` are now required.
+- Every date is `date-time`, including `BalanceAndDateApi.Date`, which really
+  does carry a time of day (`2026-12-09T22:59:59Z`).
+
+**Our patched copy** (`schemas/current/visma_external_api-with-fix.yaml`) is now
+built by `scripts/build_with_fix.py` instead of edited by hand:
+- 71 properties that hold a calendar date are narrowed to `format: date`, each
+  with an `x-schema-note`. `BalanceAndDateApi.Date` is no longer one of them;
+  narrowing it broke the bank-account listing on production data.
+- The four inline `RotReducedInvoicingType` integers become one shared enum.
+- Schemas the published spec dropped but the supplement client still uses are
+  restored from `schemas/supplement/restored_schemas.yaml`.
+
+---
+
+### v2.0 (2026-02-17) - PascalCase Migration
 
 **Changes from v1.0:**
 - **Replaced camelCase spec with Visma's new PascalCase spec** (.NET 8 upgrade)
